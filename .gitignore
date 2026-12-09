@@ -1,0 +1,5 @@
+# 仮想環境とツールのキャッシュは作り直せるので、提出しない。
+lab_env/
+.venv/
+__pycache__/
+.mypy_cache/

@@ -1,0 +1,18 @@
+[project]
+name = "sealed-laboratory"
+version = "0.1.0"
+description = "Reagents for the sealed laboratory (ex0)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+]
+
+[tool.poetry]
+# このフォルダはスクリプトを置いているだけで、配布するパッケージではない。
+# Poetry には依存ライブラリのインストールだけをさせる。
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
