@@ -46,7 +46,6 @@ def main() -> None:
         print()
         print("Production safeguards:")
         print("[OK] Secrets are read from the environment only")
-        print("[OK] Debug output is disabled")
         print()
         print("The Oracle is watching the production network.")
     elif matrix_mode == "development":
