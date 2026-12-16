@@ -1,7 +1,25 @@
-import importlib.util
-import importlib.metadata
+import importlib
 
-REQUIREMENTS = ["pandas", "numpy"]
+REAGENTS = {
+    "pandas": "Data manipulation ready",
+    "numpy": "Numerical computation ready",
+}
+
+
+def load_reagent(name: str) -> str | None:
+    try:
+        module = importlib.import_module(name)
+    except ModuleNotFoundError as e:
+        if e.name == name:
+            print(f"[MISSING] {name} - install with: "
+                  f"pip install {name} / poetry add {name}")
+        else:
+            print(f"[BROKEN] {name} - its dependency '{e.name}' is missing")
+        return None
+    except ImportError as e:
+        print(f"[BROKEN] {name} - installed but cannot be imported: {e}")
+        return None
+    return str(getattr(module, "__version__", "unknown"))
 
 
 def main() -> None:
@@ -10,22 +28,12 @@ def main() -> None:
     print("Checking dependencies:")
 
     all_present = True
-
-    if importlib.util.find_spec("pandas") is None:
-        all_present = False
-        print("[MISSING] pandas - install with: "
-              "pip install pandas / poetry add pandas")
-    else:
-        print(f"[OK] pandas ({importlib.metadata.version('pandas')})"
-              " - Data manipulation ready")
-
-    if importlib.util.find_spec("numpy") is None:
-        all_present = False
-        print("[MISSING] numpy - install with: "
-              "pip install numpy / poetry add numpy")
-    else:
-        print(f"[OK] numpy ({importlib.metadata.version('numpy')})"
-              " - Numerical computation ready")
+    for name, message in REAGENTS.items():
+        version = load_reagent(name)
+        if version is None:
+            all_present = False
+        else:
+            print(f"[OK] {name} ({version}) - {message}")
 
     print()
     print("pip vs Poetry:")
@@ -39,7 +47,9 @@ def main() -> None:
     if all_present:
         print("All reagents present and accounted for.")
     else:
-        print("Some reagents are missing. See the install commands above.")
+        print("Some reagents are missing or broken.")
+        print("Install them all with: pip install -r ex0/requirements.txt")
+        print("or: poetry install")
 
 
 if __name__ == "__main__":
